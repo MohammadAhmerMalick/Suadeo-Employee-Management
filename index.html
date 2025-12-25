@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Suadeo Employee Management</title>
+    <link
+      rel="icon"
+      href="https://suadeo.fr/wp-content/uploads/2023/03/cropped-512-32x32.jpg"
+    />
+
+    <link
+      defer
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"
+    ></script>
+
+    <script type="module" src="js/app.js" defer></script>
+  </head>
+  <body class="container mt-4">
+    <!-- filter my name role etc -->
+    <!-- add reset filter -->
+    <h2>Employee Management System</h2>
+
+    <div>
+      <div class="d-md-flex gap-2">
+        <div class="form-group w-100">
+          <label for="search">Search by Name</label>
+          <input
+            id="search"
+            class="form-control mb-3 mt-2"
+            placeholder="Search employees"
+          />
+        </div>
+        <div class="form-group w-100">
+          <label for="searchRole">Search by Role</label>
+          <input
+            id="searchRole"
+            class="form-control mb-3 mt-2"
+            placeholder="Search employees by role"
+          />
+        </div>
+        <div class="form-group w-100">
+          <label for="searchEmail">Search by Email</label>
+          <input
+            id="searchEmail"
+            class="form-control mb-3 mt-2"
+            placeholder="Search employees by email"
+          />
+        </div>
+      </div>
+
+      <!-- fix ui in end-->
+      <div class="form-group">
+        <label for="departmentFilter">Filter by Department(multiple)</label>
+        <select
+          id="departmentFilter"
+          class="form-select mb-3 mt-2"
+          multiple
+        ></select>
+      </div>
+    </div>
+
+    <div class="mb-4 d-flex justify-content-between">
+      <button
+        class="btn btn-success btn"
+        data-bs-toggle="modal"
+        data-bs-target="#employeeModal"
+      >
+        + Add Employee
+      </button>
+
+      <span class="text-end">
+        <button id="exportCSV" class="btn btn-primary btn">Export CSV</button>
+        <button id="exportJSON" class="btn btn-primary btn">Export JSON</button>
+      </span>
+    </div>
+
+    <div id="table">
+      <!-- <table class="table table-bordered table-hover">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Department</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>name</td>
+            <td>email</td>
+            <td>department</td>
+          </tr>
+        </tbody>
+      </table> -->
+    </div>
+    <div id="pagination" class="d-flex justify-content-center mt-3"></div>
+
+    <div class="modal fade" id="employeeModal">
+      <div class="modal-dialog">
+        <form id="employeeForm" class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Add Employee</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+
+          <div class="modal-body">
+            <input
+              class="form-control mb-2"
+              name="firstName"
+              placeholder="First Name"
+              required
+            />
+            <input
+              class="form-control mb-2"
+              name="lastName"
+              placeholder="Last Name"
+              required
+            />
+            <input
+              class="form-control mb-2"
+              name="role"
+              placeholder="Role"
+              required
+            />
+            <input
+              class="form-control mb-2"
+              name="email"
+              type="email"
+              placeholder="Email"
+              required
+            />
+            <input
+              class="form-control mb-2"
+              name="department"
+              placeholder="Department"
+              required
+            />
+          </div>
+
+          <div class="modal-footer">
+            <button class="btn btn-secondary" data-bs-dismiss="modal">
+              Cancel
+            </button>
+            <button class="btn btn-primary" type="submit">Save</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </body>
+</html>
